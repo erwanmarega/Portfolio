@@ -3,6 +3,7 @@ import adiImage from "../assets/images/projects/adi.webp";
 import hovlyImage from "../assets/images/projects/hovly.webp";
 import gitAgentImage from "../assets/images/projects/git-agent.webp";
 import postuloImage from "../assets/images/projects/postulo.webp";
+import dinoteamImage from "../assets/images/projects/dinoteam.webp";
 
 export const PROJECT_GROUPS = ["devops", "fullstack", "frontend", "tools"];
 
@@ -46,6 +47,15 @@ export const projects = [
     link: "https://adi-soci-t.vercel.app/",
     repo: "https://github.com/erwanmarega/adi-soci-t-",
     tags: ["Vue.js", "TypeScript", "Tailwind"],
+  },
+  {
+    id: 5,
+    group: "frontend",
+    title: "DinoTeam",
+    image: dinoteamImage,
+    link: "https://dinoteam.fr",
+    repo: "https://github.com/erwanmarega/dino-team",
+    tags: ["Vue.js", "Vite", "Node.js", "Resend", "Railway"],
   },
   {
     id: 1,
