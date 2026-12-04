@@ -93,6 +93,9 @@ export default {
         description:
           "Connecte vos étudiants à votre tableau de bord. Pour les CFA et écoles en recherche d'alternance.",
       },
+      5: {
+        description: "Site client d'un coach sportif : offres, boutique, partenaires et contact.",
+      },
     },
   },
   journey: {

@@ -93,6 +93,9 @@ export default {
         description:
           "Connects your students to your dashboard. For apprenticeship centres and schools whose students are looking for a work-study placement.",
       },
+      5: {
+        description: "Client website for a personal trainer: offers, shop, partners and contact.",
+      },
     },
   },
   journey: {
