@@ -21,6 +21,10 @@ export default {
     },
     pages: { now: "En ce moment", cv: "CV" },
   },
+  header: {
+    home: "Erwan Marega, accueil",
+    menu: "Menu",
+  },
   sidebar: {
     role: "Développeur web fullstack",
     location: "Paris · Alternance chez Cegedim",
@@ -32,6 +36,14 @@ export default {
     role: "Développeur web fullstack",
     skip: "Passer l'intro",
   },
+  hero: {
+    eyebrow: "Erwan Marega · Développeur web fullstack",
+    titleStart: "Le code,",
+    titleEmphasis: "et tout le reste.",
+    subtitle:
+      "Je choisis quoi construire, je soigne l'interface et je mets en ligne. En alternance chez Cegedim, à Paris.",
+    cta: "Voir les projets",
+  },
   home: {
     title: "À propos",
     p1: "Avec l'IA, écrire du code n'est plus la partie difficile. Ce qui m'intéresse, c'est le reste : **choisir quoi construire**, **soigner l'interface** et **aller jusqu'à la mise en ligne**.",
@@ -39,6 +51,9 @@ export default {
   },
   projects: {
     title: "Projets",
+    headline: { start: "Des produits,", emphasis: "pas des maquettes." },
+    others: "Autres projets",
+    studyToggle: "Étude de cas",
     newTab: "(nouvel onglet)",
     alt: "Capture d'écran du projet {title}",
     featured: "Projets phares",
@@ -100,6 +115,7 @@ export default {
   },
   journey: {
     title: "Parcours",
+    headline: { start: "Un parcours", emphasis: "entre design et code." },
     ongoing: "En cours",
     items: {
       cegedim: {
@@ -161,14 +177,17 @@ export default {
   },
   skills: {
     title: "Stack",
+    headline: { start: "Les outils", emphasis: "du quotidien." },
     groups: ["Front-End", "Back-End & Data", "Outils & IA"],
   },
   contact: {
     title: "Contact",
-    text: "Une opportunité, un projet ou une question ? Écris-moi, je réponds rapidement.",
+    headline: { start: "Construisons", emphasis: "quelque chose." },
+    text: "Une opportunité, un projet ou une question ? Écris-moi, je réponds rapidement.",
   },
   now: {
     title: "En ce moment",
+    headline: { start: "En ce", emphasis: "moment." },
     intro: "Ce qui m'occupe ces temps-ci.",
     updatedLabel: "Mis à jour :",
     updated: "Novembre 2026",

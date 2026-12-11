@@ -21,6 +21,10 @@ export default {
     },
     pages: { now: "Now", cv: "Résumé" },
   },
+  header: {
+    home: "Erwan Marega, home",
+    menu: "Menu",
+  },
   sidebar: {
     role: "Full-stack web developer",
     location: "Paris · Apprentice at Cegedim",
@@ -32,6 +36,14 @@ export default {
     role: "Full-stack web developer",
     skip: "Skip intro",
   },
+  hero: {
+    eyebrow: "Erwan Marega · Full-stack web developer",
+    titleStart: "The code,",
+    titleEmphasis: "and everything else.",
+    subtitle:
+      "I choose what to build, polish the interface and ship it. Apprentice at Cegedim, in Paris.",
+    cta: "See the projects",
+  },
   home: {
     title: "About",
     p1: "With AI, writing code is no longer the hard part. What interests me is everything else: **choosing what to build**, **polishing the interface** and **getting it shipped**.",
@@ -39,6 +51,9 @@ export default {
   },
   projects: {
     title: "Projects",
+    headline: { start: "Products,", emphasis: "not mockups." },
+    others: "Other projects",
+    studyToggle: "Case study",
     newTab: "(new tab)",
     alt: "Screenshot of the {title} project",
     featured: "Featured",
@@ -100,6 +115,7 @@ export default {
   },
   journey: {
     title: "Background",
+    headline: { start: "A path", emphasis: "between design and code." },
     ongoing: "Ongoing",
     items: {
       cegedim: {
@@ -161,14 +177,17 @@ export default {
   },
   skills: {
     title: "Stack",
+    headline: { start: "The tools", emphasis: "I use every day." },
     groups: ["Front-End", "Back-End & Data", "Tools & AI"],
   },
   contact: {
     title: "Contact",
+    headline: { start: "Let's build", emphasis: "something." },
     text: "An opportunity, a project or a question? Write to me, I reply quickly.",
   },
   now: {
     title: "Now",
+    headline: { start: "What I'm", emphasis: "up to now." },
     intro: "What I'm busy with these days.",
     updatedLabel: "Updated:",
     updated: "November 2026",

@@ -12,7 +12,7 @@ import { journey } from "@/data/journey.js";
 import Home from "@/views/Home.vue";
 import Journey from "@/views/Journey.vue";
 import Skills from "@/views/Skills.vue";
-import SiteSidebar from "@/components/SiteSidebar.vue";
+import SiteHeader from "@/components/SiteHeader.vue";
 
 function makeRouter() {
   return createRouter({ history: createMemoryHistory(), routes });
@@ -152,12 +152,12 @@ describe("localized rendering", () => {
   });
 });
 
-describe("SiteSidebar language switch", () => {
+describe("SiteHeader language switch", () => {
   const hrefs = (wrapper) => wrapper.findAll("a").map((a) => a.attributes("href"));
   const switchLink = (wrapper, code) => wrapper.find(`a[hreflang="${code}"]`);
 
   it("keeps internal links in English and switches to French at /en/now", async () => {
-    const { wrapper } = await mountAt(SiteSidebar, "/en/now");
+    const { wrapper } = await mountAt(SiteHeader, "/en/now");
     const internal = hrefs(wrapper).filter((h) => h.startsWith("/") && !h.endsWith(".pdf"));
     expect(internal).toContain("/en");
     expect(internal).toContain("/en#projects");
@@ -169,26 +169,31 @@ describe("SiteSidebar language switch", () => {
     expect(internal.filter((h) => h !== "/now").every((h) => h.startsWith("/en"))).toBe(true);
     expect(switchLink(wrapper, "fr").attributes("href")).toBe("/now");
     expect(switchLink(wrapper, "en").exists()).toBe(false);
+    const group = wrapper.find('[role="group"]');
+    expect(group.find('[aria-current="true"]').text()).toBe("EN");
+    expect(group.text()).toContain("FR");
     wrapper.unmount();
   });
 
   it("switches to English from the French home", async () => {
-    const { wrapper } = await mountAt(SiteSidebar, "/");
+    const { wrapper } = await mountAt(SiteHeader, "/");
     const internal = hrefs(wrapper).filter((h) => h.startsWith("/") && !h.endsWith(".pdf"));
     expect(internal).toContain("/now");
     expect(internal).toContain("/#projects");
     expect(switchLink(wrapper, "en").attributes("href")).toBe("/en");
+    expect(switchLink(wrapper, "fr").exists()).toBe(false);
+    expect(wrapper.find('[role="group"] [aria-current="true"]').text()).toBe("FR");
     wrapper.unmount();
   });
 
   it("keeps the hash when switching language", async () => {
-    const { wrapper } = await mountAt(SiteSidebar, "/#projects");
+    const { wrapper } = await mountAt(SiteHeader, "/#projects");
     expect(switchLink(wrapper, "en").attributes("href")).toBe("/en#projects");
     wrapper.unmount();
   });
 
   it("keeps the hash when switching back to French", async () => {
-    const { wrapper } = await mountAt(SiteSidebar, "/en#skills");
+    const { wrapper } = await mountAt(SiteHeader, "/en#skills");
     expect(switchLink(wrapper, "fr").attributes("href")).toBe("/#skills");
     wrapper.unmount();
   });
