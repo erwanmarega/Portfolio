@@ -13,6 +13,8 @@
     --brand: 194 86 42;
     --brand-text: 158 64 26;
     --line: 33 28 24;
+    /* Flat sky color of the illustrations (risograph terracotta). */
+    --sky: 185 80 40;
   }
   html {
     background-color: rgb(var(--page));
@@ -44,6 +46,45 @@
   .text-link:focus-visible {
     color: rgb(var(--brand-text));
     text-decoration-color: rgb(var(--brand-text));
+  }
+
+  /* Page width for content inside full-bleed sections. */
+  .container-page {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 1120px;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 640px) {
+    .container-page {
+      padding-inline: 2rem;
+    }
+  }
+
+  /* Big section headline: Geist light + one serif italic part in <em>. */
+  .display {
+    font-weight: 300;
+    font-size: clamp(2.25rem, 5.2vw, 4.25rem);
+    line-height: 1;
+    letter-spacing: -0.045em;
+    color: rgb(var(--ink));
+    text-wrap: balance;
+  }
+  .display em {
+    font-family: ui-serif, Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+  }
+
+  /* Frosted card laid over an illustration. */
+  .glass {
+    background: rgb(var(--page) / 0.78);
+    border: 1px solid rgb(var(--line) / 0.1);
+    border-radius: 1.25rem;
+    box-shadow: 0 24px 60px -24px rgb(var(--ink) / 0.35);
+    -webkit-backdrop-filter: blur(14px) saturate(1.1);
+    backdrop-filter: blur(14px) saturate(1.1);
   }
 
   .section-label {

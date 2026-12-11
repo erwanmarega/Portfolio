@@ -1,28 +1,24 @@
 <template>
   <IntroSplash />
   <PageWipe />
-  <div class="mx-auto w-full max-w-[1120px] px-5 sm:px-8 print:max-w-none print:px-0">
-    <MobileNav />
-    <component
-      :is="heroClips.length ? VideoHero : HorizonHero"
-      v-if="route.name === 'home'"
-      class="mt-5 print:hidden sm:mt-8"
-    />
-    <div
-      class="mt-10 lg:mt-16 lg:grid lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-x-20 print:mt-0 print:block"
-    >
-      <SiteSidebar />
-      <main class="mt-14 min-w-0 lg:mt-0 print:mt-0">
-        <PageBreadcrumb v-if="route.name && route.name !== 'home'" />
-        <RouterView v-slot="{ Component }">
-          <Transition name="page">
-            <component :is="Component" />
-          </Transition>
-        </RouterView>
-        <SiteFooter />
-      </main>
-    </div>
-  </div>
+  <SiteHeader />
+  <IllustratedHero v-if="route.name === 'home'" />
+  <main :class="{ 'hero-overlap': route.name === 'home' }">
+    <RouterView v-slot="{ Component }">
+      <Transition name="page">
+        <component :is="Component" v-if="route.name === 'home'" />
+        <div
+          v-else
+          :key="route.name"
+          class="container-page pt-28 sm:pt-32 print:max-w-none print:px-0 print:pt-0"
+        >
+          <PageBreadcrumb v-if="route.name" />
+          <component :is="Component" />
+        </div>
+      </Transition>
+    </RouterView>
+  </main>
+  <SiteFooter />
 </template>
 
 <script setup>
@@ -30,11 +26,8 @@ import { useRoute } from "vue-router";
 import IntroSplash from "./components/IntroSplash.vue";
 import PageWipe from "./components/PageWipe.vue";
 import PageBreadcrumb from "./components/PageBreadcrumb.vue";
-import HorizonHero from "./components/HorizonHero.vue";
-import VideoHero from "./components/VideoHero.vue";
-import { heroClips } from "./data/heroClips.js";
-import MobileNav from "./components/MobileNav.vue";
-import SiteSidebar from "./components/SiteSidebar.vue";
+import IllustratedHero from "./components/IllustratedHero.vue";
+import SiteHeader from "./components/SiteHeader.vue";
 import SiteFooter from "./components/SiteFooter.vue";
 
 const route = useRoute();
@@ -49,7 +42,23 @@ body {
   color: rgb(var(--ink));
 }
 .section {
-  scroll-margin-top: 4.5rem;
+  scroll-margin-top: 4rem;
+}
+/* The page rises over the last part of the pinned hero, once its veil has
+   turned the screen cream (see IllustratedHero.vue). */
+.hero-overlap {
+  position: relative;
+  z-index: 10;
+  margin-top: -40vh;
+  margin-top: -40svh;
+}
+.illustrated-hero.is-static + .hero-overlap {
+  margin-top: 0;
+}
+@media print {
+  .hero-overlap {
+    margin-top: 0;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {

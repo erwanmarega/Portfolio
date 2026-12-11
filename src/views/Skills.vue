@@ -1,35 +1,40 @@
 <template>
   <section aria-labelledby="skills-title">
-    <h2 id="skills-title" v-reveal class="section-label">{{ t.skills.title }}</h2>
+    <div class="container-page py-24 sm:py-36">
+      <h2 id="skills-title" v-reveal class="section-label">{{ t.skills.title }}</h2>
+      <p v-reveal="80" class="display mt-10">
+        {{ t.skills.headline.start }} <em>{{ t.skills.headline.emphasis }}</em>
+      </p>
 
-    <dl class="mt-6">
-      <div
-        v-for="(group, index) in groups"
-        :key="group.id"
-        v-reveal
-        class="grid gap-x-6 gap-y-2 border-t border-line/10 py-4 first:border-t-0 first:pt-0 sm:grid-cols-[7.5rem_minmax(0,1fr)]"
-      >
-        <dt class="text-[15px] text-ink-muted">{{ t.skills.groups[index] }}</dt>
-        <dd>
-          <ul class="flex flex-wrap gap-x-5 gap-y-2.5">
-            <li
-              v-for="tech in group.technologies"
-              :key="tech.name"
-              class="tech flex items-center gap-2 text-[15px] text-ink"
-            >
-              <img
-                :src="tech.icon"
-                alt=""
-                width="18"
-                height="18"
-                class="tech-icon h-[18px] w-[18px] object-contain"
-              />
-              {{ tech.name }}
-            </li>
-          </ul>
-        </dd>
-      </div>
-    </dl>
+      <dl class="mt-16 grid gap-12 lg:grid-cols-3">
+        <div v-for="(group, index) in groups" :key="group.id">
+          <dt
+            class="border-b border-line/10 pb-3 font-mono text-[12px] uppercase tracking-[0.14em] text-ink-muted"
+          >
+            {{ t.skills.groups[index] }}
+          </dt>
+          <dd class="mt-5">
+            <ul class="space-y-3.5">
+              <li
+                v-for="(tech, i) in group.technologies"
+                :key="tech.name"
+                v-reveal="Math.min(i * 35, 400)"
+                class="tech flex items-center gap-3 text-base text-ink"
+              >
+                <img
+                  :src="tech.icon"
+                  alt=""
+                  width="20"
+                  height="20"
+                  class="tech-icon h-5 w-5 object-contain"
+                />
+                {{ tech.name }}
+              </li>
+            </ul>
+          </dd>
+        </div>
+      </dl>
+    </div>
   </section>
 </template>
 

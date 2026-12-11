@@ -2,6 +2,10 @@ import spotifyImage from "../assets/images/projects/spotify.webp";
 import adiImage from "../assets/images/projects/adi.webp";
 import hovlyImage from "../assets/images/projects/hovly.webp";
 import gitAgentImage from "../assets/images/projects/git-agent.webp";
+import hovlyScene1400 from "../assets/images/illustrations/project-hovly-1400.webp";
+import hovlyScene2400 from "../assets/images/illustrations/project-hovly-2400.webp";
+import spotScene1400 from "../assets/images/illustrations/project-spotcalendar-1400.webp";
+import spotScene2400 from "../assets/images/illustrations/project-spotcalendar-2400.webp";
 import postuloImage from "../assets/images/projects/postulo.webp";
 import dinoteamImage from "../assets/images/projects/dinoteam.webp";
 
@@ -16,6 +20,7 @@ export const projects = [
     title: "Hovly",
     featured: true,
     image: hovlyImage,
+    scene: { w1400: hovlyScene1400, w2400: hovlyScene2400 },
     link: "https://hovly-production.up.railway.app/",
     repo: "https://gitlab.com/erwanmarega/hovly",
     tags: ["Nuxt", "TypeScript", "Supabase", "Docker", "CI/CD", "Railway"],
@@ -26,6 +31,7 @@ export const projects = [
     title: "SpotCalendar",
     featured: true,
     image: spotifyImage,
+    scene: { w1400: spotScene1400, w2400: spotScene2400 },
     link: "https://spotcalendar.fr",
     repo: "https://github.com/erwanmarega/spotcalendar",
     tags: ["React", "Node.js", "Spotify API"],

@@ -21,10 +21,18 @@ describe("Skills section", () => {
 });
 
 describe("Projects section", () => {
-  it("shows the featured projects first, then the others under their category", async () => {
+  it("shows featured projects in the scenes and the others in the fan", async () => {
     const { default: Projects } = await import("@/views/Projects.vue");
-    const { PROJECT_GROUPS, projects } = await import("@/data/projects.js");
+    const { projects } = await import("@/data/projects.js");
     const { default: fr } = await import("@/data/locales/fr.js");
+    // Reduced motion renders every scene statically (no sticky pin).
+    const original = window.matchMedia;
+    window.matchMedia = (query) => ({
+      matches: query === "(prefers-reduced-motion: reduce)",
+      media: query,
+      addEventListener() {},
+      removeEventListener() {},
+    });
     const router = createRouter({ history: createMemoryHistory(), routes });
     router.push("/");
     await router.isReady();
@@ -32,33 +40,43 @@ describe("Projects section", () => {
 
     const featured = projects.filter((p) => p.featured);
     const others = projects.filter((p) => !p.featured);
-
-    const usedGroups = PROJECT_GROUPS.filter((id) => others.some((p) => p.group === id));
-
     expect(featured.length).toBeGreaterThan(0);
-    expect(wrapper.findAll("h3").map((h) => h.text())).toEqual([
-      fr.projects.featured,
-      ...usedGroups.map((id) => fr.projects.groups[id]),
-      fr.projects.contributions.title,
-    ]);
-    expect(
-      wrapper.findAll("h4").map((h) => h.text().replace(fr.projects.newTab, "").trim()),
-    ).toEqual([...featured, ...others].map((p) => p.title));
+    expect(others.length).toBeGreaterThan(0);
 
-    const articles = wrapper.findAll("article");
-    expect(articles).toHaveLength(featured.length);
+    const scenes = wrapper.findAll("article");
+    expect(scenes).toHaveLength(featured.length);
     featured.forEach((project, i) => {
-      const study = fr.projects.items[project.id].study;
-      expect(articles[i].findAll("dt").map((dt) => dt.text())).toEqual([
+      const texts = fr.projects.items[project.id];
+      const scene = scenes[i];
+      expect(scene.text()).toContain(texts.study.problem);
+      expect(scene.text()).toContain(texts.study.result);
+      expect(scene.find("h3").text()).toBe(project.title);
+      expect([...new Set(scene.findAll("dt").map((dt) => dt.text()))]).toEqual([
         fr.projects.study.problem,
         fr.projects.study.role,
         fr.projects.study.result,
       ]);
-      expect(articles[i].text()).toContain(study.problem);
-      expect(articles[i].text()).toContain(study.role);
-      expect(articles[i].text()).toContain(study.result);
+      const hrefs = scene.findAll("a").map((a) => a.attributes("href"));
+      expect(hrefs).toContain(project.link);
+      if (project.repo) expect(hrefs).toContain(project.repo);
     });
-    expect(projects.every((p) => PROJECT_GROUPS.includes(p.group))).toBe(true);
+
+    expect(wrapper.findAll("h3").map((h) => h.text())).toContain(fr.projects.others);
+
+    const fan = wrapper.find("ul.fan");
+    const cards = fan.findAll("li > a");
+    expect(cards).toHaveLength(others.length);
+    others.forEach((project, i) => {
+      const texts = fr.projects.items[project.id];
+      expect(cards[i].attributes("href")).toBe(project.link);
+      expect(cards[i].find("h4").text()).toContain(project.title);
+      expect(cards[i].text()).toContain(fr.projects.groups[project.group]);
+      expect(cards[i].text()).toContain(texts.description);
+    });
+    for (const project of featured) {
+      expect(fan.text()).not.toContain(project.title);
+    }
     wrapper.unmount();
+    window.matchMedia = original;
   });
 });
