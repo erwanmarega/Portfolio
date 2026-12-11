@@ -20,7 +20,12 @@
             cell.date ? `level-${cell.level}` : 'invisible',
             { 'hidden sm:block': cell.old },
           ]"
-          :style="{ '--col': cell.col, '--col-recent': cell.colRecent }"
+          :style="{
+            '--col': cell.col,
+            '--col-recent': cell.colRecent,
+            '--m-row': cell.mobileRow,
+            '--m-col': cell.mobileCol,
+          }"
           :data-label="cell.label"
         />
       </div>
@@ -111,15 +116,22 @@ const cells = computed(() => {
   const all = [...Array.from({ length: lead }, () => ({})), ...days];
   const weeks = Math.ceil(all.length / 7);
   const firstRecent = Math.max(0, weeks - RECENT_WEEKS);
+  // Mobile: the recent weeks are drawn vertically (one row per week, one
+  // column per weekday) in two side-by-side blocks, older half on the left.
+  const half = Math.ceil((weeks - firstRecent) / 2);
   return all.map((day, index) => {
     const col = Math.floor(index / 7);
+    const colRecent = Math.max(0, col - firstRecent);
+    const block = colRecent < half ? 0 : 1;
     return {
       ...day,
       label: day.date ? dayLabel(day) : undefined,
       old: col < firstRecent,
 
       col,
-      colRecent: Math.max(0, col - firstRecent),
+      colRecent,
+      mobileRow: (colRecent % half) + 1,
+      mobileCol: block * 8 + (index % 7) + 1,
     };
   });
 });
@@ -128,17 +140,27 @@ const cells = computed(() => {
 <style scoped>
 .graph {
   display: grid;
-  grid-auto-flow: column;
-  grid-template-rows: repeat(7, minmax(0, 1fr));
-  gap: 2px;
+  grid-template-columns: repeat(7, minmax(0, 1fr)) 0.75rem repeat(7, minmax(0, 1fr));
+  gap: 3px;
+}
+.cell {
+  grid-row: var(--m-row);
+  grid-column: var(--m-col);
 }
 @media (min-width: 640px) {
   .graph {
-    gap: 3px;
+    grid-auto-flow: column;
+    grid-template-columns: none;
+    grid-template-rows: repeat(7, minmax(0, 1fr));
+  }
+  .cell {
+    grid-row: auto;
+    grid-column: auto;
   }
 }
 .cell {
   aspect-ratio: 1;
+  min-width: 0;
   border-radius: 2px;
 }
 
