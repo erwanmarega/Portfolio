@@ -111,6 +111,10 @@ export default {
       5: {
         description: "Site client d'un coach sportif : offres, boutique, partenaires et contact.",
       },
+      6: {
+        description:
+          "Portfolio d'un photographe : galeries animées au scroll, clip vidéo et label musical.",
+      },
     },
   },
   journey: {

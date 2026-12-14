@@ -135,12 +135,16 @@ describe("CV page in French", () => {
     expect(section.findAll("dt")).toHaveLength(fr.cv.more.length);
   });
 
-  it("links every project to its URL in a new tab with noopener", async () => {
+  it("links every CV project to its URL in a new tab with noopener", async () => {
     const w = await mountTracked(CvPage, "/cv");
     const section = sectionByTitle(w, fr.cv.sections.projects);
     const links = section.findAll("a");
-    expect(links).toHaveLength(projects.length);
-    for (const project of projects) {
+    const cvProjects = projects.filter((project) => project.cv !== false);
+    expect(links).toHaveLength(cvProjects.length);
+    for (const project of projects.filter((p) => p.cv === false)) {
+      expect(links.some((a) => a.attributes("href") === project.link)).toBe(false);
+    }
+    for (const project of cvProjects) {
       const link = links.find((a) => a.attributes("href") === project.link);
       expect(link, project.title).toBeDefined();
       expect(link.text()).toContain(project.title);

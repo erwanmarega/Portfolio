@@ -1,10 +1,10 @@
 <template>
-  <div class="container-page py-20 sm:py-28">
+  <div class="container-page py-20 sm:py-28" :style="{ '--n': items.length }">
     <h3 v-reveal class="section-label">{{ t.projects.others }}</h3>
 
     <ul
       ref="list"
-      class="fan relative mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4 [scrollbar-width:none] lg:grid lg:grid-cols-4 lg:gap-6 lg:overflow-visible lg:pb-0 [&::-webkit-scrollbar]:hidden"
+      class="fan relative mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4 [scrollbar-width:none] lg:grid lg:grid-cols-[repeat(var(--n),minmax(0,1fr))] lg:gap-6 lg:overflow-visible lg:pb-0 [&::-webkit-scrollbar]:hidden"
     >
       <li
         v-for="(project, i) in items"

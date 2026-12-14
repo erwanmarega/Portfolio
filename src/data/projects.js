@@ -8,6 +8,7 @@ import spotScene1400 from "../assets/images/illustrations/project-spotcalendar-1
 import spotScene2400 from "../assets/images/illustrations/project-spotcalendar-2400.webp";
 import postuloImage from "../assets/images/projects/postulo.webp";
 import dinoteamImage from "../assets/images/projects/dinoteam.webp";
+import mamsImage from "../assets/images/projects/mams.webp";
 
 export const PROJECT_GROUPS = ["devops", "fullstack", "frontend", "tools"];
 
@@ -40,6 +41,7 @@ export const projects = [
     id: 4,
     group: "fullstack",
     title: "Postulo",
+    cv: false,
     image: postuloImage,
     link: "https://postulo.fr",
     repo: "https://github.com/erwanmarega/careerly",
@@ -62,6 +64,14 @@ export const projects = [
     link: "https://dinoteam.fr",
     repo: "https://github.com/erwanmarega/dino-team",
     tags: ["Vue.js", "Vite", "Node.js", "Resend", "Railway"],
+  },
+  {
+    id: 6,
+    group: "frontend",
+    title: "Mams",
+    image: mamsImage,
+    link: "https://portfolio-mams.vercel.app/",
+    tags: ["Vue.js", "Tailwind", "GSAP", "Vercel"],
   },
   {
     id: 1,
