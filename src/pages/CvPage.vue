@@ -165,7 +165,9 @@ const journeyBlocks = computed(() =>
 );
 
 const localizedProjects = computed(() =>
-  projects.map((project) => ({ ...project, ...t.value.projects.items[project.id] })),
+  projects
+    .filter((project) => project.cv !== false)
+    .map((project) => ({ ...project, ...t.value.projects.items[project.id] })),
 );
 
 function printPage() {

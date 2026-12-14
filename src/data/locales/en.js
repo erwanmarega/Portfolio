@@ -111,6 +111,10 @@ export default {
       5: {
         description: "Client website for a personal trainer: offers, shop, partners and contact.",
       },
+      6: {
+        description:
+          "Portfolio for a photographer: scroll-driven galleries, a music video and a record label.",
+      },
     },
   },
   journey: {
