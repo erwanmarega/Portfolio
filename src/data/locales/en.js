@@ -115,6 +115,10 @@ export default {
         description:
           "Portfolio for a photographer: scroll-driven galleries, a music video and a record label.",
       },
+      7: {
+        description:
+          "Editorial portfolio for a photographer: magazine layout, animated mosaic and neon.",
+      },
     },
   },
   journey: {

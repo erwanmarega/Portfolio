@@ -9,6 +9,7 @@ import spotScene2400 from "../assets/images/illustrations/project-spotcalendar-2
 import postuloImage from "../assets/images/projects/postulo.webp";
 import dinoteamImage from "../assets/images/projects/dinoteam.webp";
 import mamsImage from "../assets/images/projects/mams.webp";
+import ilianImage from "../assets/images/projects/ilian.webp";
 
 export const PROJECT_GROUPS = ["devops", "fullstack", "frontend", "tools"];
 
@@ -72,6 +73,16 @@ export const projects = [
     image: mamsImage,
     link: "https://portfolio-mams.vercel.app/",
     tags: ["Vue.js", "Tailwind", "GSAP", "Vercel"],
+  },
+  {
+    id: 7,
+    group: "frontend",
+    title: "Ilian",
+    cv: false,
+    image: ilianImage,
+    link: "https://portfolio-ilian-rdrv.vercel.app/",
+    repo: "https://github.com/erwanmarega/portfolio-ilian",
+    tags: ["Vue.js", "Tailwind", "GSAP", "Lenis", "Vercel"],
   },
   {
     id: 1,

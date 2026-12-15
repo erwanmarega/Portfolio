@@ -115,6 +115,10 @@ export default {
         description:
           "Portfolio d'un photographe : galeries animées au scroll, clip vidéo et label musical.",
       },
+      7: {
+        description:
+          "Portfolio éditorial d'un photographe : mise en page magazine, mosaïque animée et néon.",
+      },
     },
   },
   journey: {
