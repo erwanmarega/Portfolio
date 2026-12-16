@@ -8,7 +8,7 @@
     </div>
 
     <ProjectScenes :items="featured" />
-    <ProjectFan :items="others" />
+    <ProjectGrid :items="others" />
 
     <div class="container-page pb-24 sm:pb-36">
       <ContributionGraph />
@@ -20,7 +20,7 @@
 import { computed } from "vue";
 import { useLocale } from "../composables/useLocale.js";
 import ContributionGraph from "../components/ContributionGraph.vue";
-import ProjectFan from "../components/ProjectFan.vue";
+import ProjectGrid from "../components/ProjectGrid.vue";
 import ProjectScenes from "../components/ProjectScenes.vue";
 import { projects } from "../data/projects.js";
 

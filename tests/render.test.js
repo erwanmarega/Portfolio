@@ -21,7 +21,7 @@ describe("Skills section", () => {
 });
 
 describe("Projects section", () => {
-  it("shows featured projects in the scenes and the others in the fan", async () => {
+  it("shows featured projects in the scenes and the others in the grid", async () => {
     const { default: Projects } = await import("@/views/Projects.vue");
     const { projects } = await import("@/data/projects.js");
     const { default: fr } = await import("@/data/locales/fr.js");
@@ -43,8 +43,9 @@ describe("Projects section", () => {
     expect(featured.length).toBeGreaterThan(0);
     expect(others.length).toBeGreaterThan(0);
 
-    const scenes = wrapper.findAll("article");
-    expect(scenes).toHaveLength(featured.length);
+    const articles = wrapper.findAll("article");
+    expect(articles).toHaveLength(featured.length + others.length);
+    const scenes = articles.slice(0, featured.length);
     featured.forEach((project, i) => {
       const texts = fr.projects.items[project.id];
       const scene = scenes[i];
@@ -63,18 +64,18 @@ describe("Projects section", () => {
 
     expect(wrapper.findAll("h3").map((h) => h.text())).toContain(fr.projects.others);
 
-    const fan = wrapper.find("ul.fan");
-    const cards = fan.findAll("li > a");
+    const grid = wrapper.find("ul.project-grid");
+    const cards = grid.findAll("li > article");
     expect(cards).toHaveLength(others.length);
     others.forEach((project, i) => {
       const texts = fr.projects.items[project.id];
-      expect(cards[i].attributes("href")).toBe(project.link);
+      expect(cards[i].find("h4 a").attributes("href")).toBe(project.link);
       expect(cards[i].find("h4").text()).toContain(project.title);
       expect(cards[i].text()).toContain(fr.projects.groups[project.group]);
       expect(cards[i].text()).toContain(texts.description);
     });
     for (const project of featured) {
-      expect(fan.text()).not.toContain(project.title);
+      expect(grid.text()).not.toContain(project.title);
     }
     wrapper.unmount();
     window.matchMedia = original;
